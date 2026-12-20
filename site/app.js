@@ -53,6 +53,12 @@
     o.observe(el);
   });
 
+  // The language switch remembers the choice, so the page in Portuguese stops sending this
+  // browser to the English one (the small script in the page's head).
+  document.querySelectorAll('[data-lang]').forEach((a) => a.addEventListener('click', () => {
+    try { localStorage.setItem('lang', a.dataset.lang); } catch { /* private mode */ }
+  }));
+
   document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 
   if (reduce) {

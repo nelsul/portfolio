@@ -2,19 +2,22 @@
 
 The portfolio of the nelsul apps, live at **https://nelsul.com**: [Games Night](https://github.com/nelsul/games-night), [Cotinha](https://github.com/nelsul/cotinha), [Albums](https://github.com/nelsul/albums), [EasyLife](https://github.com/nelsul/easylife) and the [nelsul account](https://github.com/nelsul/accounts).
 
-One static page in Brazilian Portuguese, styled after apple.com: big banners, phone frames drawn in CSS and scroll animations. No build step, no framework and no requests to other sites. Code and docs are in English.
+One static page in two languages, Brazilian Portuguese at `/` and English at `/en/`, styled after apple.com: big banners, phone frames drawn in CSS and scroll animations. No framework and no requests to other sites. Everything in this repository (code, comments, docs, commits and pull requests) is in English; only the site's Portuguese text isn't.
 
 ## What's here
 
 | Path | What |
 |---|---|
-| `site/index.html` | The page. Written by hand: edit it directly |
+| `site/index.html` | The page, in Portuguese. Written by hand: edit it directly |
+| `site/en/index.html` | The page in English. **Generated** by `scripts/i18n.py`: never edit it by hand |
+| `i18n/en.json` | How each piece of the page's text reads in English |
 | `site/style.css` | All the styles, including the phone frames |
 | `site/app.js` | Motion only (reveal on scroll, the pinned games carousel, the galleries' arrows). The page reads fine without it |
 | `site/img/<app>/` | Screenshots, as JPEG at most 1400 px tall and never enlarged |
 | `site/fonts/` | Bebas Neue (SIL OFL), for the Games Night title |
 | `nginx/nelsul.com.conf` | The server's site file: pages not cached, `img/` and `fonts/` cached 30 days, `downloads/*.apk` served as an Android package. Installed by hand when it changes |
-| `scripts/check.py` | What CI runs: the page parses, every local file it names exists, nothing loads from another site |
+| `scripts/i18n.py` | Writes the English page from the Portuguese one and `i18n/en.json` |
+| `scripts/check.py` | What CI runs: both pages parse, every local file they name exists, nothing loads from another site, every text has its English, and the English page is up to date |
 
 ## Run it locally
 
@@ -22,7 +25,23 @@ One static page in Brazilian Portuguese, styled after apple.com: big banners, ph
 python3 -m http.server 8110 --bind 127.0.0.1 --directory site
 ```
 
-Then open http://localhost:8110. Before a pull request: `python3 scripts/check.py`.
+Then open http://localhost:8110 (and http://localhost:8110/en/). Before a pull request: `python3 scripts/i18n.py && python3 scripts/check.py`.
+
+## Two languages
+
+The Portuguese page is the source. `python3 scripts/i18n.py` reads it, swaps every piece of text for its English in `i18n/en.json`, and writes `site/en/index.html`. A piece of text (a "unit") is the inside of the innermost element that holds text, inline tags included, or the value of an `alt`, `aria-label` or description attribute. `python3 scripts/i18n.py --list` prints them all.
+
+`i18n/en.json` has three parts:
+
+| Part | What |
+|---|---|
+| `text` | `{unit in Portuguese: the same unit in English}`, inline tags and all |
+| `same` | Units that read the same in both languages: names, numbers, technologies |
+| `markup` | What isn't text and differs: the `lang` attribute, the canonical address, where the language switch goes |
+
+**To change a text:** edit it in `site/index.html`, change its key and its English in `i18n/en.json` (the key is the Portuguese unit, exactly), then run `scripts/i18n.py`. It refuses to write the page while a text has no English or `en.json` still has a text the page no longer has, and CI refuses a pull request whose English page is out of date.
+
+A first visit to `/` from a browser that isn't set to Portuguese goes to `/en/` (a small script in the page's head). The switch in the nav (EN / PT) saves the choice in `localStorage`, and after that nobody is sent anywhere. The screenshots are the same in both languages: the apps themselves are in Portuguese.
 
 ## Phone frames
 
@@ -54,4 +73,4 @@ The page links `https://nelsul.com/downloads/GamesNight-<version>-android.apk`, 
 
 ## Contributing
 
-Corrections and improvements are welcome: open a pull request. Keep the page free of build steps and of requests to other sites, and keep the text direct, in the first person (it's the author's portfolio) and in pt-BR.
+Corrections and improvements are welcome: open a pull request. Keep the page free of frameworks and of requests to other sites, and keep the text direct and in the first person (it's the author's portfolio), in both languages.
