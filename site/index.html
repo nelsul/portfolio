@@ -9,7 +9,15 @@
 <meta property="og:title" content="nelsul — portfólio de apps">
 <meta property="og:description" content="Games Night, Cotinha, Albums, EasyLife e a Conta nelsul.">
 <meta property="og:type" content="website">
+<link rel="canonical" href="https://nelsul.com/">
+<link rel="alternate" hreflang="pt-BR" href="https://nelsul.com/">
+<link rel="alternate" hreflang="en" href="https://nelsul.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://nelsul.com/en/">
+<meta property="og:url" content="https://nelsul.com/">
+<meta property="og:locale" content="pt_BR">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>/* A first visit from a browser that isn't in Portuguese goes to the English page; the nav's switch remembers a choice. */
+try{if(location.pathname==="/"&&!localStorage.getItem("lang")&&!/^pt\b/i.test(navigator.language||"pt"))location.replace("/en/"+location.hash)}catch(e){}</script>
 <link rel="stylesheet" href="/style.css">
 <script src="/app.js" defer></script>
 </head>
@@ -26,6 +34,7 @@
       <li><a href="#conta">Conta nelsul</a></li>
       <li><a href="#codigo">Código aberto</a></li>
     </ul>
+    <a class="gnav-lang" href="/en/" hreflang="en" lang="en" data-lang="en" aria-label="Read in English">EN</a>
   </div>
 </nav>
 
@@ -50,11 +59,11 @@
     <figure class="phone web p5" style="--i:4;--bar:#0a1310"><img src="/img/gamesnight/manaux.jpg" alt=""></figure>
   </div>
   <ul class="hero-apps reveal" data-delay="3">
-    <li><a href="#gamesnight"><img src="/img/icons/gamesnight.png" alt="">Games Night</a></li>
-    <li><a href="#cotinha"><img src="/img/icons/cotinha.svg" alt="">Cotinha</a></li>
-    <li><a href="#albums"><img src="/img/icons/albums.png" alt="">Albums</a></li>
-    <li><a href="#easylife"><img src="/img/icons/easylife.png" alt="">EasyLife</a></li>
-    <li><a href="#conta"><img src="/img/icons/accounts.png" alt="">Conta nelsul</a></li>
+    <li><a href="#gamesnight"><img src="/img/icons/gamesnight.png" alt=""><span>Games Night</span></a></li>
+    <li><a href="#cotinha"><img src="/img/icons/cotinha.svg" alt=""><span>Cotinha</span></a></li>
+    <li><a href="#albums"><img src="/img/icons/albums.png" alt=""><span>Albums</span></a></li>
+    <li><a href="#easylife"><img src="/img/icons/easylife.png" alt=""><span>EasyLife</span></a></li>
+    <li><a href="#conta"><img src="/img/icons/accounts.png" alt=""><span>Conta nelsul</span></a></li>
   </ul>
 </section>
 

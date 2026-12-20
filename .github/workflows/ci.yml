@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: The page parses, its files exist and nothing loads from other sites
+      - name: Both pages parse, their files exist, every text has its English and the English page is up to date
         run: python3 scripts/check.py
       - name: The script parses
         run: node --check site/app.js

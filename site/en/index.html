@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>nelsul — app portfolio</title>
+<meta name="description" content="The portfolio of the nelsul apps: Games Night, Cotinha, Albums, EasyLife and the nelsul account. Open source web and mobile applications, developed by me with contributions from friends.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="nelsul — app portfolio">
+<meta property="og:description" content="Games Night, Cotinha, Albums, EasyLife and the nelsul account.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://nelsul.com/en/">
+<link rel="alternate" hreflang="pt-BR" href="https://nelsul.com/">
+<link rel="alternate" hreflang="en" href="https://nelsul.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://nelsul.com/en/">
+<meta property="og:url" content="https://nelsul.com/en/">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>/* A first visit from a browser that isn't in Portuguese goes to the English page; the nav's switch remembers a choice. */
+try{if(location.pathname==="/"&&!localStorage.getItem("lang")&&!/^pt\b/i.test(navigator.language||"pt"))location.replace("/en/"+location.hash)}catch(e){}</script>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+
+<nav class="gnav" aria-label="Apps">
+  <div class="gnav-in">
+    <a class="gnav-logo" href="#topo" aria-label="nelsul, home">nelsul<span>.</span></a>
+    <ul class="gnav-links">
+      <li><a href="#gamesnight">Games Night</a></li>
+      <li><a href="#cotinha">Cotinha</a></li>
+      <li><a href="#albums">Albums</a></li>
+      <li><a href="#easylife">EasyLife</a></li>
+      <li><a href="#conta">nelsul account</a></li>
+      <li><a href="#codigo">Open source</a></li>
+    </ul>
+    <a class="gnav-lang" href="/" hreflang="pt-BR" lang="pt-BR" data-lang="pt" aria-label="Ler em português">PT</a>
+  </div>
+</nav>
+
+<main id="topo">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow reveal">Portfolio</p>
+    <h1 class="hero-title reveal" data-delay="1">Open source apps,<br><span class="grad">built with friends.</span></h1>
+    <p class="hero-sub reveal" data-delay="2">I'm Nelson. I design and develop these apps, from the interface to the infrastructure: party games, expense splitting, shared albums and household groceries. The code is open and receives contributions from my friends. The apps' interfaces are in Brazilian Portuguese.</p>
+    <div class="ctas reveal" data-delay="3">
+      <a class="link" href="https://github.com/nelsul">View the code on GitHub <span aria-hidden="true">›</span></a>
+      <a class="link" href="#codigo">How to contribute <span aria-hidden="true">›</span></a>
+    </div>
+  </div>
+  <div class="hero-stage" aria-hidden="true">
+    <figure class="phone web p1" style="--i:0;--bar:#0b0f0e"><img src="/img/cotinha/inicio.jpg" alt=""></figure>
+    <figure class="phone p2" style="--i:1"><img src="/img/albums/viagem.jpg" alt=""></figure>
+    <figure class="phone web p3" style="--i:2;--bar:#141414"><img src="/img/gamesnight/inicio.jpg" alt=""></figure>
+    <figure class="phone p4" style="--i:3"><img src="/img/easylife/home.jpg" alt=""></figure>
+    <figure class="phone web p5" style="--i:4;--bar:#0a1310"><img src="/img/gamesnight/manaux.jpg" alt=""></figure>
+  </div>
+  <ul class="hero-apps reveal" data-delay="3">
+    <li><a href="#gamesnight"><img src="/img/icons/gamesnight.png" alt=""><span>Games Night</span></a></li>
+    <li><a href="#cotinha"><img src="/img/icons/cotinha.svg" alt=""><span>Cotinha</span></a></li>
+    <li><a href="#albums"><img src="/img/icons/albums.png" alt=""><span>Albums</span></a></li>
+    <li><a href="#easylife"><img src="/img/icons/easylife.png" alt=""><span>EasyLife</span></a></li>
+    <li><a href="#conta"><img src="/img/icons/accounts.png" alt=""><span>nelsul account</span></a></li>
+  </ul>
+</section>
+
+<!-- ============ GAMES NIGHT ============ -->
+<section id="gamesnight" class="app gn">
+  <header class="app-hero">
+    <img class="app-icon reveal" src="/img/icons/gamesnight.png" alt="" width="84" height="84">
+    <h2 class="app-name reveal" data-delay="1">Games Night</h2>
+    <p class="app-tag reveal" data-delay="2">Real-time party games.<br>Each player on their own phone.</p>
+    <div class="ctas reveal" data-delay="3">
+      <a class="btn btn-gn" href="https://gamesnight.nelsul.com">Open the site</a>
+      <a class="link" href="#gn-baixar">Download the app <span aria-hidden="true">›</span></a>
+    </div>
+    <dl class="specs reveal" data-delay="3">
+      <div><dt>Platforms</dt><dd>Web · iOS · Android</dd></div>
+      <div><dt>Technologies</dt><dd>Go · SvelteKit · PostgreSQL · WebSockets · Capacitor</dd></div>
+      <div><dt>Open source</dt><dd><a href="https://github.com/nelsul/games-night">github.com/nelsul/games-night</a></dd></div>
+    </dl>
+  </header>
+
+  <div class="trio" data-scrub>
+    <figure class="phone web side l" style="--bar:#141414"><img src="/img/gamesnight/sala.jpg" alt="A room's lobby: players, the access code and the game's options" loading="lazy"></figure>
+    <figure class="phone web mid" style="--bar:#141414"><img src="/img/gamesnight/inicio.jpg" alt="Games Night's home screen: the current room and the game catalog" loading="lazy"></figure>
+    <figure class="phone web side r" style="--bar:#0a1310"><img src="/img/gamesnight/manaux.jpg" alt="Banco Manaux: the 3D board during a match" loading="lazy"></figure>
+  </div>
+
+  <div class="statement">
+    <p class="reveal">I built Games Night for game nights with my friends. One player creates a room and the others join with a <b>4-letter code</b>, a link or a QR code. The match is synchronized <b>in real time</b> across every device.</p>
+  </div>
+
+  <div class="hscroll" data-hscroll>
+    <div class="hscroll-sticky">
+      <div class="hscroll-head">
+        <h3 class="big">9 games<br><span class="dim">in the catalog.</span></h3>
+        <p class="dim small">Each game has its own rules, visual identity, ranking and achievements. Six of the nine were authored or co-authored by friends of mine, and the hub is open to new games.</p>
+      </div>
+      <div class="hscroll-track">
+        <article class="game"><figure class="phone web" style="--bar:#0d1117"><img src="/img/gamesnight/backdoor.jpg" alt="Backdoor" loading="lazy"></figure><h4>Backdoor</h4><p>Social deduction. The team ships sprints while hidden hackers try to slip in a backdoor.</p><p class="players">5 to 16 players · created by me</p></article>
+        <article class="game"><figure class="phone web" style="--bar:#0a1310"><img src="/img/gamesnight/manaux.jpg" alt="Banco Manaux" loading="lazy"></figure><h4>Banco Manaux</h4><p>Property trading across Manaus, on a 3D board.</p><p class="players">2 to 6 players · created by me</p></article>
+        <article class="game"><figure class="phone web" style="--bar:linear-gradient(90deg,#0d152b,#152043,#0d152b)"><img src="/img/gamesnight/cardverse.jpg" alt="CardVerse" loading="lazy"></figure><h4>CardVerse</h4><p>A card game with three collections and matches of about five minutes.</p><p class="players">2 to 4 players · by <a href="https://github.com/EmmusSouza">EmmusSouza</a></p></article>
+        <article class="game"><figure class="phone web" style="--bar:linear-gradient(90deg,#15131e,#201c2d,#15131e)"><img src="/img/gamesnight/castles.jpg" alt="Castles" loading="lazy"></figure><h4>Castles</h4><p>Bluffing with secret characters: claim actions and challenge your opponents' claims.</p><p class="players">3 to 7 players · by <a href="https://github.com/Icaro4fonso">Icaro4fonso</a></p></article>
+        <article class="game"><figure class="phone web" style="--bar:linear-gradient(90deg,#123024,#17402e,#123024)"><img src="/img/gamesnight/capybaras.jpg" alt="Crazy Capybaras" loading="lazy"></figure><h4>Crazy Capybaras</h4><p>An elimination card game: whoever draws a jaguar without a defense is out.</p><p class="players">2 to 8 players · by me and <a href="https://github.com/sisouza">sisouza</a></p></article>
+        <article class="game"><figure class="phone web" style="--bar:linear-gradient(90deg,#1c0e25,#742545,#1c0e25)"><img src="/img/gamesnight/escala.jpg" alt="Escala" loading="lazy"></figure><h4>Escala</h4><p>Cooperative. Each player gives a clue about their secret number and the group puts the cards in order.</p><p class="players">3 to 16 players · by <a href="https://github.com/EmmusSouza">EmmusSouza</a></p></article>
+        <article class="game"><figure class="phone web" style="--bar:linear-gradient(90deg,#1d1437,#2a1f4b,#1d1437)"><img src="/img/gamesnight/fofoca.jpg" alt="Fofoca" loading="lazy"></figure><h4>Fofoca</h4><p>Two teams use one-word clues to find their windows among 25.</p><p class="players">4 to 12 players · by me and <a href="https://github.com/estherVS">estherVS</a></p></article>
+        <article class="game"><figure class="phone web" style="--bar:linear-gradient(90deg,#24123c,#431f67,#24123c)"><img src="/img/gamesnight/linguapresa.jpg" alt="Língua Presa" loading="lazy"></figure><h4>Língua Presa</h4><p>One player gets the team to guess a word without using five forbidden terms.</p><p class="players">4 to 16 players · by <a href="https://github.com/EmmusSouza">EmmusSouza</a></p></article>
+        <article class="game"><figure class="phone web" style="--bar:linear-gradient(90deg,#171422,#3d3c42,#171422)"><img src="/img/gamesnight/velaster.jpg" alt="Vel Aster" loading="lazy"></figure><h4>Vel Aster</h4><p>A cooperative RPG narrated by an AI game master, with a branching story and endings.</p><p class="players">1 to 5 players · created by me</p></article>
+      </div>
+    </div>
+  </div>
+
+  <div class="laptop-wrap">
+    <h3 class="big center reveal">A desktop layout.</h3>
+    <p class="dim center lead reveal" data-delay="1">The same rooms and matches on larger screens.</p>
+    <div class="laptop" data-zoom>
+      <div class="laptop-screen"><img src="/img/gamesnight/desktop.jpg" alt="A Games Night room's lobby on desktop: players, bots and the match rules" loading="lazy"></div>
+      <div class="laptop-base"></div>
+    </div>
+  </div>
+
+  <div class="bento">
+    <div class="tile t-wide reveal">
+      <div class="tile-copy"><p class="kicker gnk">Secret Santa</p><h4>The draw, wish lists and a live reveal.</h4><p class="dim">The organizer leads the reveal of the pairs on the day of the exchange, and the photos go into a shared album.</p></div>
+      <figure class="phone web sm" style="--bar:#06070b"><img src="/img/gamesnight/amigo-oculto.jpg" alt="The Secret Santa reveal" loading="lazy"></figure>
+    </div>
+    <div class="tile reveal" data-delay="1">
+      <div class="tile-copy"><p class="kicker gnk">Rankings and achievements</p><h4>Match history, rankings and achievements for each game.</h4></div>
+      <figure class="phone sm"><img src="/img/gamesnight/conquistas.jpg" alt="Achievements" loading="lazy"></figure>
+    </div>
+    <div class="tile reveal">
+      <div class="tile-copy"><p class="kicker gnk">Year in review</p><h4>Awards voted by the group.</h4></div>
+      <figure class="phone web sm" style="--bar:#0a0a0c"><img src="/img/gamesnight/retrospectiva.jpg" alt="The winner of a year-in-review category" loading="lazy"></figure>
+    </div>
+    <div class="tile t-wide reveal" data-delay="1">
+      <div class="tile-copy"><p class="kicker gnk">iOS and Android apps</p><h4>Notifications, widgets and the live match on the lock screen.</h4><p class="dim">On iOS: widgets, Live Activities and the Dynamic Island. On Android: Live Updates, widgets and shortcuts.</p></div>
+      <figure class="phone sm"><img src="/img/gamesnight/ios-tela-bloqueada.jpg" alt="An iPhone lock screen with the live match" loading="lazy"></figure>
+      <figure class="phone android sm back"><img src="/img/gamesnight/android-ao-vivo.jpg" alt="The live match on Android" loading="lazy"></figure>
+    </div>
+  </div>
+
+  <div id="gn-baixar" class="download">
+    <h3 class="big center reveal">How to get it.</h3>
+    <div class="dl-cards">
+      <a class="dl reveal" href="/downloads/GamesNight-0.1.0-android.apk" download>
+        <span class="dl-os">Android</span>
+        <span class="dl-title">Download the APK</span>
+        <span class="dl-meta">Version 0.1.0 · 2.2 MB<br>Requires Android 16 or later.</span>
+        <span class="dl-go" aria-hidden="true">↓</span>
+      </a>
+      <div class="dl reveal" data-delay="1">
+        <span class="dl-os">iOS</span>
+        <span class="dl-title">TestFlight</span>
+        <span class="dl-meta">Requires iOS 26 or later. Closed beta: I send the invitation.</span>
+        <a class="link" href="#contato">Request an invitation <span aria-hidden="true">›</span></a>
+      </div>
+      <a class="dl reveal" data-delay="2" href="https://gamesnight.nelsul.com">
+        <span class="dl-os">Web</span>
+        <span class="dl-title">gamesnight.nelsul.com</span>
+        <span class="dl-meta">Runs in the browser, with nothing to install.</span>
+        <span class="dl-go" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COTINHA ============ -->
+<section id="cotinha" class="app ct">
+  <header class="app-hero">
+    <img class="app-icon reveal" src="/img/icons/cotinha.svg" alt="" width="84" height="84">
+    <h2 class="app-name reveal" data-delay="1">cotinha<span class="lime">.</span></h2>
+    <p class="app-tag reveal" data-delay="2">Expense splitting between friends,<br>paid with Pix, Brazil's instant payment.</p>
+    <div class="ctas reveal" data-delay="3">
+      <a class="btn btn-ct" href="https://cotinha.nelsul.com">Open the site</a>
+    </div>
+    <dl class="specs reveal" data-delay="3">
+      <div><dt>Platforms</dt><dd>Web</dd></div>
+      <div><dt>Technologies</dt><dd>Go · SvelteKit · PostgreSQL · Pix</dd></div>
+      <div><dt>Open source</dt><dd><a href="https://github.com/nelsul/cotinha">github.com/nelsul/cotinha</a></dd></div>
+    </dl>
+  </header>
+
+  <div class="counter-wrap">
+    <p class="dim center reveal">Overall balance</p>
+    <p class="counter" data-count="110" aria-label="plus 110 reais">+ R$ <span>0</span>,00</p>
+  </div>
+
+  <div class="trio" data-scrub>
+    <figure class="phone web side l" style="--bar:#0b0f0e"><img src="/img/cotinha/nova.jpg" alt="A new expense split by weight" loading="lazy"></figure>
+    <figure class="phone web mid" style="--bar:#0b0f0e"><img src="/img/cotinha/inicio.jpg" alt="Cotinha's home screen: the overall balance and the balance with each friend" loading="lazy"></figure>
+    <figure class="phone web side r" style="--bar:#0b0f0e"><img src="/img/cotinha/pagar.jpg" alt="Payment by Pix" loading="lazy"></figure>
+  </div>
+
+  <div class="features3">
+    <div class="feat reveal"><p class="feat-num lime">01</p><h4>Three ways to split</h4><p class="dim">Equal shares, set amounts or a weight for each person. Every expense takes a description and photos.</p></div>
+    <div class="feat reveal" data-delay="1"><p class="feat-num lime">02</p><h4>Debt netting</h4><p class="dim">Mutual debts are offset before payment. Only the difference is charged.</p></div>
+    <div class="feat reveal" data-delay="2"><p class="feat-num lime">03</p><h4>Confirmed settlement</h4><p class="dim">The payer attaches the receipt, and the debt is closed only when the receiver confirms it.</p></div>
+  </div>
+
+  <div class="gallery" data-gallery>
+    <div class="gallery-head"><h3 class="big">From the expense<br><span class="dim">to the settlement.</span></h3>
+      <div class="gallery-nav"><button type="button" data-prev aria-label="Previous">‹</button><button type="button" data-next aria-label="Next">›</button></div></div>
+    <div class="gallery-track">
+      <figure class="g-item"><div class="phone web" style="--bar:#0b0f0e"><img src="/img/cotinha/cotinha.jpg" alt="Expense. Description, photos, progress and payments received." loading="lazy"></div><figcaption><b>Expense.</b> Description, photos, progress and payments received.</figcaption></figure>
+      <figure class="g-item"><div class="phone web" style="--bar:#0b0f0e"><img src="/img/cotinha/pagar.jpg" alt="Payment by Pix. A QR code generated with the exact amount for the receiver's key." loading="lazy"></div><figcaption><b>Payment by Pix.</b> A QR code generated with the exact amount for the receiver's key.</figcaption></figure>
+      <figure class="g-item"><div class="phone web" style="--bar:#0b0f0e"><img src="/img/cotinha/confirmar.jpg" alt="Confirmation. The receiver checks the receipt and closes the debt." loading="lazy"></div><figcaption><b>Confirmation.</b> The receiver checks the receipt and closes the debt.</figcaption></figure>
+      <figure class="g-item"><div class="phone web" style="--bar:#0b0f0e"><img src="/img/cotinha/amigos.jpg" alt="Friends. Added by @username or QR code, with each person's balance." loading="lazy"></div><figcaption><b>Friends.</b> Added by @username or QR code, with each person's balance.</figcaption></figure>
+      <figure class="g-item"><div class="phone web" style="--bar:#0b0f0e"><img src="/img/cotinha/estatisticas.jpg" alt="Statistics. A summary of expenses and payments." loading="lazy"></div><figcaption><b>Statistics.</b> A summary of expenses and payments.</figcaption></figure>
+      <figure class="g-item"><div class="phone web" style="--bar:#0b0f0e"><img src="/img/cotinha/notificacoes.jpg" alt="Notifications. New expenses, payments and confirmations." loading="lazy"></div><figcaption><b>Notifications.</b> New expenses, payments and confirmations.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ALBUMS ============ -->
+<section id="albums" class="app al">
+  <header class="app-hero">
+    <img class="app-icon reveal" src="/img/icons/albums.png" alt="" width="84" height="84">
+    <h2 class="app-name reveal" data-delay="1">Albums</h2>
+    <p class="app-tag reveal" data-delay="2">Shared photo and video albums,<br>in original quality.</p>
+    <div class="ctas reveal" data-delay="3"><span class="pill">Closed beta · access by invitation</span></div>
+    <dl class="specs reveal" data-delay="3">
+      <div><dt>Platforms</dt><dd>iOS · Android</dd></div>
+      <div><dt>Technologies</dt><dd>Swift · Kotlin · Go · PostgreSQL · Cloudflare R2</dd></div>
+      <div><dt>Open source</dt><dd><a href="https://github.com/nelsul/albums">github.com/nelsul/albums</a></dd></div>
+    </dl>
+  </header>
+
+  <div class="trio" data-scrub>
+    <figure class="phone side l"><img src="/img/albums/viagem.jpg" alt="The album of a trip to Curitiba" loading="lazy"></figure>
+    <figure class="phone mid"><img src="/img/albums/inicio.jpg" alt="Albums' home screen: albums and recent posts" loading="lazy"></figure>
+    <figure class="phone side r"><img src="/img/albums/casamento.jpg" alt="The album of a wedding" loading="lazy"></figure>
+  </div>
+
+  <div class="statement light">
+    <p class="reveal">In Albums, everyone at an event sends their photos and videos to the same album. Each kind of event has <b>its own visual identity</b>: trip, wedding, birthday, day out, night out and Christmas.</p>
+  </div>
+
+  <div class="kinds">
+    <figure class="kind reveal"><div class="phone"><img src="/img/albums/viagem.jpg" alt="A trip album" loading="lazy"></div><figcaption><i style="--c:#2f7cf6"></i>Trip</figcaption></figure>
+    <figure class="kind reveal" data-delay="1"><div class="phone"><img src="/img/albums/casamento.jpg" alt="A wedding album" loading="lazy"></div><figcaption><i style="--c:#c9a44c"></i>Wedding</figcaption></figure>
+    <figure class="kind reveal" data-delay="2"><div class="phone"><img src="/img/albums/roteiro.jpg" alt="The itinerary of one day of the trip" loading="lazy"></div><figcaption><i style="--c:#1f7a4a"></i>Itinerary</figcaption></figure>
+    <figure class="kind reveal" data-delay="3"><div class="phone"><img src="/img/albums/mapa.jpg" alt="The map of the trip's photos" loading="lazy"></div><figcaption><i style="--c:#f0b429"></i>Photo map</figcaption></figure>
+  </div>
+  <p class="dim center caption reveal">Screens of the app in production, with real albums: a trip to Curitiba and a wedding.</p>
+
+  <div class="bento">
+    <div class="tile t-wide light reveal">
+      <div class="tile-copy"><p class="kicker alk">Itinerary</p><h4>A trip itinerary built into the album.</h4><p class="dim">Days, stops and stays, with the map of the photos.</p></div>
+      <figure class="phone sm"><img src="/img/albums/roteiro.jpg" alt="The itinerary of one day of the trip" loading="lazy"></figure>
+    </div>
+    <div class="tile light reveal" data-delay="1">
+      <div class="tile-copy"><p class="kicker alk">Viewing</p><h4>Photos and videos in full screen.</h4></div>
+      <figure class="phone sm"><img src="/img/albums/foto.jpg" alt="A photo in full screen" loading="lazy"></figure>
+    </div>
+    <div class="tile light reveal">
+      <div class="tile-copy"><p class="kicker alk">Original quality</p><h4>Uploads without compression.</h4><p class="dim">Uploads run in the background. The originals can be saved to the device with their date preserved.</p></div>
+    </div>
+    <div class="tile t-wide light reveal" data-delay="1">
+      <div class="tile-copy"><p class="kicker alk">Native apps</p><h4>iOS 16 and Android 11 onward.</h4><p class="dim">I developed both apps, in Swift and Kotlin. Visual effects adjust to what the device can handle.</p></div>
+      <figure class="phone sm"><img src="/img/albums/inicio.jpg" alt="Albums' home screen" loading="lazy"></figure>
+      <figure class="phone sm back"><img src="/img/albums/mapa.jpg" alt="Photo map" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EASYLIFE ============ -->
+<section id="easylife" class="app el">
+  <header class="app-hero">
+    <img class="app-icon reveal" src="/img/icons/easylife.png" alt="" width="84" height="84">
+    <h2 class="app-name reveal" data-delay="1">EasyLife</h2>
+    <p class="app-tag reveal" data-delay="2">A household's stock, shopping list<br>and prices in one app.</p>
+    <div class="ctas reveal" data-delay="3"><span class="pill">Closed beta · access by invitation</span></div>
+    <dl class="specs reveal" data-delay="3">
+      <div><dt>Platforms</dt><dd>iOS · Android</dd></div>
+      <div><dt>Technologies</dt><dd>Swift · Kotlin · Go · PostgreSQL · Gemini</dd></div>
+      <div><dt>Open source</dt><dd><a href="https://github.com/nelsul/easylife">github.com/nelsul/easylife</a></dd></div>
+    </dl>
+  </header>
+
+  <div class="trio" data-scrub>
+    <figure class="phone side l"><img src="/img/easylife/list.jpg" alt="The shopping list with the cheapest market" loading="lazy"></figure>
+    <figure class="phone mid"><img src="/img/easylife/home.jpg" alt="EasyLife's home screen" loading="lazy"></figure>
+    <figure class="phone side r"><img src="/img/easylife/stock.jpg" alt="Stock by place" loading="lazy"></figure>
+  </div>
+
+  <div class="features3">
+    <div class="feat reveal"><p class="feat-num elg">01</p><h4>Adding by photo</h4><p class="dim">AI identifies the items in a photo of the groceries or of the receipt. The QR code of a Brazilian electronic receipt (NFC-e) works too.</p></div>
+    <div class="feat reveal" data-delay="1"><p class="feat-num elg">02</p><h4>Prices by market</h4><p class="dim">Receipts build a price history, and the list shows where the shopping costs less.</p></div>
+    <div class="feat reveal" data-delay="2"><p class="feat-num elg">03</p><h4>Expiry and restocking</h4><p class="dim">Items expiring or running low are highlighted and go to the list with one tap.</p></div>
+  </div>
+
+  <div class="gallery" data-gallery>
+    <div class="gallery-head"><h3 class="big">One house,<br><span class="dim">several residents.</span></h3>
+      <div class="gallery-nav"><button type="button" data-prev aria-label="Previous">‹</button><button type="button" data-next aria-label="Next">›</button></div></div>
+    <div class="gallery-track">
+      <figure class="g-item"><div class="phone"><img src="/img/easylife/photo-add.jpg" alt="Adding by photo. Amounts reviewed before saving." loading="lazy"></div><figcaption><b>Adding by photo.</b> Amounts reviewed before saving.</figcaption></figure>
+      <figure class="g-item"><div class="phone"><img src="/img/easylife/recipes.jpg" alt="Recipes suggested from what's at home." loading="lazy"></div><figcaption><b>Recipes</b> suggested from what's at home.</figcaption></figure>
+      <figure class="g-item"><div class="phone"><img src="/img/easylife/list.jpg" alt="Shopping list with an estimated total." loading="lazy"></div><figcaption><b>Shopping list</b> with an estimated total.</figcaption></figure>
+      <figure class="g-item"><div class="phone"><img src="/img/easylife/stock.jpg" alt="Stock organized by storage place." loading="lazy"></div><figcaption><b>Stock</b> organized by storage place.</figcaption></figure>
+      <figure class="g-item"><div class="phone"><img src="/img/easylife/home-dark.jpg" alt="Dark mode. Interface in Portuguese and English." loading="lazy"></div><figcaption><b>Dark mode.</b> Interface in Portuguese and English.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTA NELSUL ============ -->
+<section id="conta" class="app ac">
+  <header class="app-hero">
+    <div class="ring reveal" aria-hidden="true">
+      <svg viewBox="0 0 200 200">
+        <g class="arcs" fill="none" stroke-width="15" stroke-linecap="round">
+          <circle class="arc a1" cx="100" cy="100" r="74" pathLength="360" stroke="#7fe0b4" transform="rotate(193 100 100)"/>
+          <circle class="arc a2" cx="100" cy="100" r="74" pathLength="360" stroke="#c6f432" transform="rotate(283 100 100)"/>
+          <circle class="arc a3" cx="100" cy="100" r="74" pathLength="360" stroke="#e5383b" transform="rotate(13 100 100)"/>
+          <circle class="arc a4" cx="100" cy="100" r="74" pathLength="360" stroke="#f08a5d" transform="rotate(103 100 100)"/>
+        </g>
+        <circle cx="100" cy="80" r="19" fill="#fff"/>
+        <path d="M66 138a34 28 0 0 1 68 0a5 5 0 0 1-5 5h-58a5 5 0 0 1-5-5z" fill="#fff"/>
+      </svg>
+    </div>
+    <h2 class="app-name reveal" data-delay="1">nelsul account</h2>
+    <p class="app-tag reveal" data-delay="2">One login for every app.</p>
+    <dl class="specs reveal" data-delay="3">
+      <div><dt>Platforms</dt><dd>API</dd></div>
+      <div><dt>Technologies</dt><dd>Go · PostgreSQL · Cloudflare R2</dd></div>
+      <div><dt>Open source</dt><dd><a href="https://github.com/nelsul/accounts">github.com/nelsul/accounts</a></dd></div>
+    </dl>
+  </header>
+
+  <div class="statement">
+    <p class="reveal">I built an account service of my own for my apps: a single login gives access to Cotinha, Games Night, Albums and EasyLife, with <b>the same profile and the same list of friends</b>. Authentication uses a code sent by email, <b>with no password</b>.</p>
+  </div>
+
+  <div class="mails" data-fan>
+    <figure class="mail m1"><img src="/img/accounts/gamesnight.jpg" alt="The login email in Games Night's identity" loading="lazy"></figure>
+    <figure class="mail m2"><img src="/img/accounts/cotinha.jpg" alt="The login email in Cotinha's identity" loading="lazy"></figure>
+    <figure class="mail m3"><img src="/img/accounts/accounts.jpg" alt="The nelsul account's login email" loading="lazy"></figure>
+    <figure class="mail m4"><img src="/img/accounts/albums.jpg" alt="The login email in Albums' identity" loading="lazy"></figure>
+    <figure class="mail m5"><img src="/img/accounts/easylife.jpg" alt="The login email in EasyLife's identity" loading="lazy"></figure>
+  </div>
+  <p class="dim center caption reveal">The login email takes on the visual identity of the app that requested the code.</p>
+</section>
+
+<!-- ============ CÓDIGO ABERTO ============ -->
+<section id="codigo" class="app os">
+  <header class="app-hero">
+    <p class="eyebrow reveal">Open source</p>
+    <h2 class="big reveal" data-delay="1">Every project is open source<br><span class="dim">and accepts contributions.</span></h2>
+    <p class="os-lead reveal" data-delay="2">I keep the code public on GitHub and set up each repository to receive contributions: a protected main branch, pull requests with automated tests, and automatic deployment after the merge. I review every contribution.</p>
+  </header>
+
+  <div class="repos">
+    <a class="repo reveal" href="https://github.com/nelsul/games-night"><img src="/img/icons/gamesnight.png" alt=""><b>Games Night</b><span>nelsul/games-night</span></a>
+    <a class="repo reveal" data-delay="1" href="https://github.com/nelsul/cotinha"><img src="/img/icons/cotinha.svg" alt=""><b>Cotinha</b><span>nelsul/cotinha</span></a>
+    <a class="repo reveal" data-delay="2" href="https://github.com/nelsul/albums"><img src="/img/icons/albums.png" alt=""><b>Albums</b><span>nelsul/albums</span></a>
+    <a class="repo reveal" data-delay="3" href="https://github.com/nelsul/easylife"><img src="/img/icons/easylife.png" alt=""><b>EasyLife</b><span>nelsul/easylife</span></a>
+    <a class="repo reveal" data-delay="4" href="https://github.com/nelsul/accounts"><img src="/img/icons/accounts.png" alt=""><b>nelsul account</b><span>nelsul/accounts</span></a>
+  </div>
+
+  <div class="thanks">
+    <div class="thanks-copy reveal">
+      <p class="kicker">Contributions</p>
+      <h3>Built with my friends' help.</h3>
+      <p class="dim">In Games Night, each game is an isolated module, with its own folders and its own database schema. That lets my friends create whole games without touching the rest of the system. My thanks to everyone who has contributed.</p>
+      <a class="link" href="https://github.com/nelsul/games-night/blob/main/CONTRIBUTING.md">Contribution guide <span aria-hidden="true">›</span></a>
+    </div>
+    <ul class="people reveal" data-delay="1">
+      <li><a href="https://github.com/EmmusSouza">EmmusSouza</a><span>CardVerse, Escala and Língua Presa</span></li>
+      <li><a href="https://github.com/Icaro4fonso">Icaro4fonso</a><span>Castles</span></li>
+      <li><a href="https://github.com/sisouza">sisouza</a><span>Crazy Capybaras, co-authored</span></li>
+      <li><a href="https://github.com/estherVS">estherVS</a><span>Fofoca, co-authored</span></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer id="contato" class="foot">
+  <div class="foot-in">
+    <h3 class="big">Contact</h3>
+    <p class="dim">Albums, EasyLife and Games Night for iOS are in closed beta. To request access or to talk about the projects, get in touch with me.</p>
+    <div class="ctas"><a class="btn btn-light" href="https://github.com/nelsul">github.com/nelsul</a></div>
+    <hr>
+    <p class="fine">Developed by me, Nelson, with contributions from friends · <a href="https://gamesnight.nelsul.com">Games Night</a> · <a href="https://cotinha.nelsul.com">Cotinha</a> · <a href="https://github.com/nelsul">GitHub</a> · © <span data-year>2026</span> nelsul</p>
+  </div>
+</footer>
+
+</body>
+</html>
