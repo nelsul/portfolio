@@ -1,0 +1,74 @@
+name: Deploy
+
+# Every merge into main that touches the site publishes it to nelsul.com.
+# Secrets live in the "production" environment, which only protected branches (main) can use,
+# so workflows from pull requests and forks never see them.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - ".github/workflows/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  deploy:
+    needs: ci
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://nelsul.com
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up SSH (pinned host key)
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          for v in DEPLOY_SSH_KEY DEPLOY_KNOWN_HOSTS; do
+            [ -n "${!v}" ] || { echo "::error::secret $v is empty"; exit 1; }
+          done
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      # The deploy key is locked on the server to one script that unpacks this bundle into the
+      # site's folder. It leaves downloads/ (the app APKs, not in git) as it is.
+      - name: Ship the site
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+        run: |
+          git rev-parse HEAD > site/version.txt
+          tar -czf - -C site --exclude=./downloads . \
+          | ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+              -o ServerAliveInterval=30 "claude@${DEPLOY_HOST}"
+
+      - name: Smoke test
+        run: |
+          want=$(git rev-parse HEAD)
+          for i in $(seq 1 20); do
+            if [ "$(curl -fsS https://nelsul.com/version.txt || true)" = "$want" ] \
+              && curl -fsS https://nelsul.com/ | grep -q "portfólio de apps"; then
+              echo "nelsul.com serves $want"; exit 0
+            fi
+            sleep 6
+          done
+          echo "::error::nelsul.com does not serve this commit"; exit 1
+
+      - name: Remove the key from the runner
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
