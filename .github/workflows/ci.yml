@@ -1,0 +1,23 @@
+name: CI
+
+# Runs on every pull request (required to pass before merging into main)
+# and is reused by the deploy workflow before each deploy.
+on:
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The page parses, its files exist and nothing loads from other sites
+        run: python3 scripts/check.py
+      - name: The script parses
+        run: node --check site/app.js

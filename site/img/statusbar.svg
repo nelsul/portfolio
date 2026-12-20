@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 402 55" fill="#fff">
+  <!-- An iPhone status bar for the web screenshots, which have none: 402 pt wide like the iPhone 18 Pro's screen. -->
+  <text x="78" y="38.6" text-anchor="middle" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="600" letter-spacing="-.3">9:41</text>
+  <rect x="293" y="34" width="3.2" height="4.4" rx="1"/><rect x="298" y="31.6" width="3.2" height="6.8" rx="1"/><rect x="303" y="29" width="3.2" height="9.4" rx="1"/><rect x="308" y="26.4" width="3.2" height="12" rx="1"/>
+  <g fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round">
+    <path d="M318.5 30.6a11.5 11.5 0 0 1 15 0"/><path d="M321.4 33.9a7.2 7.2 0 0 1 9.2 0"/>
+  </g>
+  <circle cx="326" cy="37" r="1.9"/>
+  <rect x="341.5" y="26.5" width="24" height="12" rx="3.8" fill="none" stroke="#fff" stroke-opacity=".4"/>
+  <rect x="343.5" y="28.5" width="20" height="8" rx="2.2"/>
+  <rect x="367" y="30.6" width="1.6" height="3.8" rx=".8" fill-opacity=".45"/>
+</svg>
